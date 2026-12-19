@@ -24,9 +24,32 @@
                 <a href="#about">من نحن</a>
                 <a href="#work">أعمالنا</a>
                 <a class="nav-cta" href="#contact">ابدأ مشروعك</a>
+                <button class="login-button" id="login-button" type="button" aria-haspopup="dialog">تسجيل الدخول</button>
+                <div class="account-menu" id="account-menu" hidden>
+                    <span class="account-name" id="account-name"></span>
+                    <button class="logout-button" id="logout-button" type="button">تسجيل الخروج</button>
+                </div>
             </div>
         </nav>
     </header>
+
+    <div class="auth-modal" id="auth-modal" hidden>
+        <div class="auth-backdrop" data-close-auth></div>
+        <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+            <button class="auth-close" type="button" aria-label="إغلاق" data-close-auth>×</button>
+            <span class="brand-mark auth-mark">ن</span>
+            <h2 id="auth-title">تسجيل الدخول</h2>
+            <p>ادخل بياناتك للوصول إلى حسابك.</p>
+            <form id="login-form" class="auth-form">
+                <label for="login-email">البريد الإلكتروني</label>
+                <input id="login-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+                <label for="login-password">كلمة المرور</label>
+                <input id="login-password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" minlength="4" required>
+                <button class="button button-primary auth-submit" type="submit">دخول <span aria-hidden="true">←</span></button>
+                <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
 
     <main>
         <section class="hero section" id="home">
